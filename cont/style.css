@@ -1,0 +1,88 @@
+/* Fondo general con un gradiente futurista */
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top left, #0ff, #000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', sans-serif;
+  perspective: 1200px; /* profundidad 3D */
+}
+
+/* Contenedor con efecto glass + neón + 3D */
+.container {
+  display: flex;
+  width: 700px;
+  height: 400px;
+  backdrop-filter: blur(15px);
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(0, 255, 255, 0.4);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+
+  /* Sombras RGB para efecto de profundidad */
+  box-shadow: 
+    0 0 20px cyan,
+    0 0 40px cyan,
+    0 0 60px magenta, 
+    0 0 80px blue;
+
+  /* Transformación 3D inicial */
+  transform: rotateY(10deg) rotateX(5deg);
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+.container:hover {
+  transform: rotateY(0deg) rotateX(0deg) scale(1.05);
+  box-shadow: 
+    0 0 30px cyan,
+    0 0 60px magenta, 
+    0 0 100px blue;
+}
+
+/* Borde animado dinámico (efecto scanner) */
+.container::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg, cyan, magenta, blue, cyan);
+  animation: rotateGlow 6s linear infinite;
+  z-index: 0;
+}
+
+@keyframes rotateGlow {
+  100% { transform: rotate(360deg); }
+}
+
+/* Texto con efecto holográfico */
+.text {
+  flex: 1;
+  padding: 20px;
+  color: #0ff;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+  text-shadow: 
+    1px 1px 2px #0ff, 
+    -1px -1px 2px magenta, 
+    2px 2px 8px blue;
+}
+
+/* Imagen con glow + bordes redondeados */
+.container img {
+  width: 250px;
+  height: 100%;
+  object-fit: cover;
+  border-left: 2px solid rgba(0, 255, 255, 0.3);
+  border-radius: 0 20px 20px 0;
+  position: relative;
+  z-index: 1;
+  box-shadow: -5px 0 20px cyan, 0 0 30px cyan inset;
+}
